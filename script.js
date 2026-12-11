@@ -53,17 +53,10 @@ const SPEED = 0.5;      // 1 = default, 2 = twice as fast, 0.5 = half speed
 
 // 6 grey levels (darkest -> lightest within the palette), per theme
 // 3 grey levels per theme, very close to the page background
+// 3 levels of transparency per theme: dark dots on light, light dots on dark
 const PALETTES = {
-  light: [
-    [234, 236, 239],
-    [241, 242, 244],
-    [248, 249, 250],
-  ],
-  dark: [
-    [12, 13, 15],
-    [18, 19, 22],
-    [24, 25, 29],
-  ],
+  light: ["rgba(0,0,0,0.012)", "rgba(0,0,0,0.028)", "rgba(0,0,0,0.045)"],
+  dark:  ["rgba(255,255,255,0.010)", "rgba(255,255,255,0.022)", "rgba(255,255,255,0.036)"],
 };
 const LEVELS = 3;
 let w, h, dpr, cols, rows;
@@ -116,8 +109,8 @@ function draw(t) {
       const v = field(x, y, t);
       const k = Math.min(1, v / 2.2);
       const level = Math.min(LEVELS - 1, Math.floor(k * LEVELS));
-      const c = pal[level];
-      ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`;
+       const c = pal[level];
+      ctx.fillStyle = pal[level];
       ctx.beginPath();
       ctx.arc(x, y, DOT_R, 0, Math.PI * 2);
       ctx.fill();
@@ -128,3 +121,11 @@ function draw(t) {
 
 resize();
 requestAnimationFrame(draw);
+
+// ---------- Sticky nav: shows up (animated) after scrolling ----------
+const nav = document.querySelector("nav");
+if (nav) {
+  const onScroll = () => nav.classList.toggle("stuck", window.scrollY > 120);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
