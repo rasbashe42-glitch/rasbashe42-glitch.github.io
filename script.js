@@ -49,28 +49,23 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 const SPACING = 14;   // distance between dot centers (px)
 const DOT_R = 5.2;    // every dot has the same size
-const SPEED = 1;      // 1 = default, 2 = twice as fast, 0.5 = half speed
+const SPEED = 0.5;      // 1 = default, 2 = twice as fast, 0.5 = half speed
 
 // 6 grey levels (darkest -> lightest within the palette), per theme
+// 3 grey levels per theme, very close to the page background
 const PALETTES = {
   light: [
-    [250, 250, 251],
+    [248, 249, 250],
     [241, 242, 244],
-    [231, 233, 236],
-    [220, 222, 226],
-    [208, 211, 216],
-    [196, 199, 205],
+    [234, 236, 239],
   ],
   dark: [
-    [10, 10, 12],
-    [17, 18, 21],
-    [25, 26, 30],
-    [33, 35, 40],
-    [42, 44, 50],
-    [52, 55, 62],
+    [12, 13, 15],
+    [18, 19, 22],
+    [24, 25, 29],
   ],
 };
-const LEVELS = 6;
+const LEVELS = 3;
 let w, h, dpr, cols, rows;
 
 const blobs = Array.from({ length: 4 }, () => ({
