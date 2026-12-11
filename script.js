@@ -129,3 +129,15 @@ if (nav) {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 }
+
+// ---------- Highlight titles when they scroll into view ----------
+const hlObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("highlighted");
+      hlObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll("h2 u").forEach((el) => hlObserver.observe(el));
