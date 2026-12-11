@@ -30,7 +30,7 @@ if ($("name")) {
         .join("");
 
       $("experience-list").innerHTML = d.experience
-        .map((e) => `<div class="item"><div><div class="role">${e.role}</div><div class="company">${e.company}</div></div><div class="period">${e.period}</div></div>`)
+        .map((e) => `<div class="item"><div><div class="role">${e.role}</div><div class="company">${e.company}</div>${e.description ? `<div class="desc">${e.description}</div>` : ""}</div><div class="period">${e.period}</div></div>`)
         .join("");
 
       $("education-list").innerHTML = d.education
