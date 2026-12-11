@@ -1,11 +1,11 @@
 :root {
-  --bg: #f2f3f5;
+  --bg: #f4f5f6;
   --text: #16181d;
   --muted: #666b75;
   --accent: #16181d;
   --line: rgba(22, 24, 29, 0.14);
   --card: rgba(255, 255, 255, 0.6);
-  --dot: 196, 200, 207;   /* r, g, b of the halftone dots (light grey) */
+  --dot: 196, 200, 207;
 }
 [data-theme="dark"] {
   --bg: #0e0d12;
