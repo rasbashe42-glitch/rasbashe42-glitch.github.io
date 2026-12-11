@@ -3,10 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hey Bashe</title>
+  <title>Bashe Saint-Hilaire</title>
+  <meta name="description" content="Experimentation Product Owner and web designer based in Brussels.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Hey, I'm Bashe</h1>
-  <p>Welcome to my blog and resume. Site coming soon.</p>
+  <canvas id="bg"></canvas>
+
+  <nav>
+    <a href="/" class="logo">bashe.pro</a>
+    <div>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="/blog/">Blog</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow" id="location"></p>
+      <h1 id="name"></h1>
+      <p class="headline" id="headline"></p>
+      <div class="links" id="links"></div>
+    </header>
+
+    <section>
+      <h2>About</h2>
+      <p id="about"></p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div id="experience-list"></div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div id="education-list"></div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="tags" id="skills-list"></div>
+      <p class="muted" id="languages"></p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Want to work together or just say hi?</p>
+      <a class="button" id="email-btn" href="#">Send me an email</a>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Bashe Saint-Hilaire</footer>
+  <script src="script.js"></script>
 </body>
 </html>
