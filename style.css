@@ -92,3 +92,11 @@ article p { margin-bottom: 18px; }
   nav a { margin-left: 14px; }
   #theme-toggle { margin-left: 14px; }
 }
+
+.desc {
+  margin-top: 6px;
+  max-width: 52ch;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
