@@ -1,0 +1,25 @@
+{
+  "name": "Bashe Saint-Hilaire",
+  "location": "Brussels, Belgium",
+  "headline": "Experimentation Product Owner at Lufthansa Group Digital Hangar",
+  "about": "Self-taught web designer and developer with 20+ years of experience in web design and related fields: 3D, illustration, motion design and video editing. Proficient in the Adobe Creative Suite, with skills in HTML5, CSS3, JavaScript, jQuery, PHP, Python and Google Apps Script. Based in Brussels, available to work anywhere.",
+  "email": "rasbashe42@gmail.com",
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/bashesainthilaire/" },
+    { "label": "GitHub", "url": "https://github.com/rasbashe42-glitch" }
+  ],
+  "experience": [
+    { "role": "Experimentation Product Owner", "company": "Lufthansa Group Digital Hangar", "period": "Sep 2022 – Present" },
+    { "role": "Web Designer (UI/UX, A/B testing, front-end)", "company": "Brussels Airlines", "period": "Sep 2014 – Present" },
+    { "role": "Freelance Web Designer", "company": "Basheweb Studio", "period": "2010 – 2017" },
+    { "role": "Web Designer / Developer", "company": "Famous Clothes", "period": "2012 – 2014" },
+    { "role": "Webdesign Manager", "company": "Betclic Group", "period": "2005 – 2010" },
+    { "role": "Flash Designer", "company": "GP Limited", "period": "2005" }
+  ],
+  "education": [
+    { "school": "Académie des arts et du design", "degree": "DEC", "period": "2003 – 2004" },
+    { "school": "Université Bordeaux III", "degree": "Deug", "period": "1999 – 2002" }
+  ],
+  "skills": ["UI/UX", "A/B Testing", "Experimentation", "HTML5", "CSS3", "JavaScript", "jQuery", "PHP", "Python", "Google Apps Script", "Adobe Creative Suite", "3D", "Illustration", "Motion Design", "Video Editing"],
+  "languages": "Languages: English, French (native / bilingual)"
+}
