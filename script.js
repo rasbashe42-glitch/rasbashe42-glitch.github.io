@@ -55,9 +55,9 @@ const SPEED = 0.5;      // 1 = default, 2 = twice as fast, 0.5 = half speed
 // 3 grey levels per theme, very close to the page background
 const PALETTES = {
   light: [
-    [248, 249, 250],
-    [241, 242, 244],
     [234, 236, 239],
+    [241, 242, 244],
+    [248, 249, 250],
   ],
   dark: [
     [12, 13, 15],
