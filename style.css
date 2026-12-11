@@ -1,20 +1,20 @@
 :root {
-  --bg: #f8ecd0;
-  --text: #1f1a12;
-  --muted: #6e6552;
-  --accent: #d98e04;
-  --line: rgba(31, 26, 18, 0.14);
-  --card: rgba(255, 255, 255, 0.45);
-  --dot: 244, 184, 64;   /* r, g, b of the halftone dots */
+  --bg: #f2f3f5;
+  --text: #16181d;
+  --muted: #666b75;
+  --accent: #16181d;
+  --line: rgba(22, 24, 29, 0.14);
+  --card: rgba(255, 255, 255, 0.6);
+  --dot: 196, 200, 207;   /* r, g, b of the halftone dots (light grey) */
 }
 [data-theme="dark"] {
   --bg: #0e0d12;
   --text: #ecebf0;
   --muted: #8d8b99;
-  --accent: #f4b840;
+  --accent: #e6e8ec;
   --line: rgba(255, 255, 255, 0.1);
   --card: rgba(255, 255, 255, 0.03);
-  --dot: 244, 184, 64;
+  --dot: 70, 74, 82;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
