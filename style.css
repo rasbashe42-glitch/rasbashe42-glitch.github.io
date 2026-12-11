@@ -47,6 +47,8 @@ nav.stuck {
   opacity: 1;
   pointer-events: auto;
 }
+.no-hide nav { transform: none; opacity: 1; pointer-events: auto; }
+
 .nav-right { display: flex; align-items: center; }
 nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 0.9rem; transition: color .2s; }
 nav a:hover { color: var(--text); }
