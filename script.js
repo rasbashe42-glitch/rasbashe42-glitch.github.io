@@ -61,9 +61,9 @@ const blobs = Array.from({ length: 4 }, (_, i) => ({
   phase: Math.random() * 1000,
 }));
 
-const mouse = { x: -9999, y: -9999, active: false };
-window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
-window.addEventListener("mouseleave", () => { mouse.active = false; });
+// const mouse = { x: -9999, y: -9999, active: false };
+// window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
+// window.addEventListener("mouseleave", () => { mouse.active = false; });
 
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -75,29 +75,24 @@ function resize() {
 }
 window.addEventListener("resize", resize);
 
+const SPEED = 1; // 1 = default, 2 = twice as fast, 0.5 = half speed
+
 function field(px, py, t) {
-  // sum of blob influences, 0 (far) .. 1+ (inside)
+  t *= SPEED;
   const scale = Math.max(w, h);
   let v = 0;
   for (const b of blobs) {
-    // slow, random-looking wandering using layered sines
-    const bx = (0.5 + 0.5 * Math.sin(t * 0.00006 * b.sx + b.phase)
-              + 0.12 * Math.sin(t * 0.00019 * b.sy + b.phase * 2)) * w;
-    const by = (0.5 + 0.5 * Math.cos(t * 0.00005 * b.sy + b.phase * 1.3)
-              + 0.12 * Math.cos(t * 0.00017 * b.sx + b.phase)) * h;
-    // wobble the radius per-angle for an organic edge
+    // each blob wanders on its own using layered sines
+    const bx = (0.5 + 0.40 * Math.sin(t * 0.00020 * b.sx + b.phase)
+              + 0.15 * Math.sin(t * 0.00055 * b.sy + b.phase * 2)) * w;
+    const by = (0.5 + 0.40 * Math.cos(t * 0.00017 * b.sy + b.phase * 1.3)
+              + 0.15 * Math.cos(t * 0.00050 * b.sx + b.phase)) * h;
+    // wobbling radius gives an organic, changing edge
     const dx = px - bx, dy = py - by;
     const ang = Math.atan2(dy, dx);
-    const wob = 1 + 0.18 * Math.sin(ang * 3 + t * 0.0004 + b.phase)
-                  + 0.10 * Math.sin(ang * 5 - t * 0.0003 + b.phase);
+    const wob = 1 + 0.20 * Math.sin(ang * 3 + t * 0.0010 + b.phase)
+                  + 0.12 * Math.sin(ang * 5 - t * 0.0008 + b.phase);
     const R = b.r * scale * wob;
-    const d2 = dx * dx + dy * dy;
-    v += (R * R) / (d2 + 1);
-  }
-  // the cursor adds a gentle blob of its own
-  if (mouse.active) {
-    const dx = px - mouse.x, dy = py - mouse.y;
-    const R = 0.09 * scale;
     v += (R * R) / (dx * dx + dy * dy + 1);
   }
   return v;
