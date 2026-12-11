@@ -47,23 +47,38 @@ const canvas = document.getElementById("bg");
 const ctx = canvas.getContext("2d");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const SPACING = 16;      // distance between dots (px)
-const MAX_R = 6.2;       // biggest dot radius
-const MIN_R = 0.0;       // smallest dot radius (inside the blobs)
+const SPACING = 14;   // distance between dot centers (px)
+const DOT_R = 5.2;    // every dot has the same size
+const SPEED = 1;      // 1 = default, 2 = twice as fast, 0.5 = half speed
+
+// 6 grey levels (darkest -> lightest within the palette), per theme
+const PALETTES = {
+  light: [
+    [250, 250, 251],
+    [241, 242, 244],
+    [231, 233, 236],
+    [220, 222, 226],
+    [208, 211, 216],
+    [196, 199, 205],
+  ],
+  dark: [
+    [10, 10, 12],
+    [17, 18, 21],
+    [25, 26, 30],
+    [33, 35, 40],
+    [42, 44, 50],
+    [52, 55, 62],
+  ],
+};
+const LEVELS = 6;
 let w, h, dpr, cols, rows;
 
-// Blobs: soft metaballs that wander around
-const blobs = Array.from({ length: 4 }, (_, i) => ({
-  x: Math.random(), y: Math.random(),
+const blobs = Array.from({ length: 4 }, () => ({
   r: 0.20 + Math.random() * 0.12,
   sx: (Math.random() * 0.5 + 0.3) * (Math.random() < 0.5 ? -1 : 1),
   sy: (Math.random() * 0.5 + 0.3) * (Math.random() < 0.5 ? -1 : 1),
   phase: Math.random() * 1000,
 }));
-
-// const mouse = { x: -9999, y: -9999, active: false };
-// window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
-// window.addEventListener("mouseleave", () => { mouse.active = false; });
 
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -75,19 +90,15 @@ function resize() {
 }
 window.addEventListener("resize", resize);
 
-const SPEED = 1; // 1 = default, 2 = twice as fast, 0.5 = half speed
-
 function field(px, py, t) {
   t *= SPEED;
   const scale = Math.max(w, h);
   let v = 0;
   for (const b of blobs) {
-    // each blob wanders on its own using layered sines
     const bx = (0.5 + 0.40 * Math.sin(t * 0.00020 * b.sx + b.phase)
               + 0.15 * Math.sin(t * 0.00055 * b.sy + b.phase * 2)) * w;
     const by = (0.5 + 0.40 * Math.cos(t * 0.00017 * b.sy + b.phase * 1.3)
               + 0.15 * Math.cos(t * 0.00050 * b.sx + b.phase)) * h;
-    // wobbling radius gives an organic, changing edge
     const dx = px - bx, dy = py - by;
     const ang = Math.atan2(dy, dx);
     const wob = 1 + 0.20 * Math.sin(ang * 3 + t * 0.0010 + b.phase)
@@ -100,22 +111,20 @@ function field(px, py, t) {
 
 function draw(t) {
   ctx.clearRect(0, 0, w, h);
-  const dotColor = getComputedStyle(root).getPropertyValue("--dot").trim();
-  ctx.fillStyle = `rgb(${dotColor})`;
+  const pal = root.getAttribute("data-theme") === "dark" ? PALETTES.dark : PALETTES.light;
 
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < cols; i++) {
-      // offset every other row for the classic halftone look
-      const x = i * SPACING + (j % 2 ? SPACING / 2 : 0);
+      const x = i * SPACING;
       const y = j * SPACING;
+      // field value -> 0..1, then snapped to one of 6 levels
       const v = field(x, y, t);
-      // inside blob (v large) -> tiny dots, outside -> big dots
-      const k = Math.min(1, Math.max(0, 1 - v * 0.9));
-      const eased = Math.pow(k, 1.4);
-      const r = MIN_R + (MAX_R - MIN_R) * eased;
-      if (r < 0.35) continue;
+      const k = Math.min(1, v / 2.2);
+      const level = Math.min(LEVELS - 1, Math.floor(k * LEVELS));
+      const c = pal[level];
+      ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`;
       ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.arc(x, y, DOT_R, 0, Math.PI * 2);
       ctx.fill();
     }
   }
